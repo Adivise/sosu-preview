@@ -1,0 +1,53 @@
+name: Release sosu-preview
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build static viewer
+        run: npm run build
+
+      - name: Package sosu-preview.zip and manifest.json
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME:-v1.0.0}"
+          mkdir -p release
+          (cd dist && zip -r ../release/sosu-preview.zip .)
+          SHA256=$(sha256sum release/sosu-preview.zip | awk '{print $1}')
+          SIZE=$(stat -c%s release/sosu-preview.zip)
+          cat > release/manifest.json <<EOF
+          {
+            "version": "${VERSION}",
+            "sha256": "${SHA256}",
+            "size": ${SIZE}
+          }
+          EOF
+          cat release/manifest.json
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/sosu-preview.zip
+            release/manifest.json
