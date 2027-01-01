@@ -1,4 +1,4 @@
-import {
+﻿import {
 	type Slider,
 	SliderHead,
 	SliderRepeat,
@@ -192,7 +192,7 @@ export default class TimelineSlider extends TimelineHitObject {
 		const velocity = new Text({
 			text: `${difficultyPoint.sliderVelocity.toFixed(2)}x`,
 			style: {
-				fontFamily: "Rubik",
+				fontFamily: "TorusPro",
 				fontSize: 10,
 				fill: 0xa6e3a1,
 			},

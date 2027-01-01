@@ -1,4 +1,4 @@
-import { LayoutContainer } from "@pixi/layout/components";
+﻿import { LayoutContainer } from "@pixi/layout/components";
 import { BitmapText } from "pixi.js";
 import { provide } from "@/Context";
 
@@ -24,7 +24,7 @@ export default class FPS {
 			new BitmapText({
 				text: "0 fps",
 				style: {
-					fontFamily: "Rubik",
+					fontFamily: "TorusPro",
 					fontWeight: "400",
 					fill: 0xffffff,
 					fontSize: 12,
@@ -42,7 +42,7 @@ export default class FPS {
 			new BitmapText({
 				text: "0 ms",
 				style: {
-					fontFamily: "Rubik",
+					fontFamily: "TorusPro",
 					fontWeight: "400",
 					fill: 0xffffff,
 					fontSize: 12,

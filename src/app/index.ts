@@ -133,6 +133,7 @@ document.body.addEventListener("click", (e) => {
 	}
 
 	await Promise.all([
+		document.fonts?.load('400 16px "TorusPro"').catch(() => {}),
 		Assets.load({ src: "./assets/metadata.png", parser: "texture" }),
 		Assets.load({ src: "./assets/back.png", parser: "texture" }),
 		Assets.load({ src: "./assets/play.png", parser: "texture" }),

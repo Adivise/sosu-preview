@@ -1,4 +1,4 @@
-import type { LayoutOptions } from "@pixi/layout";
+﻿import type { LayoutOptions } from "@pixi/layout";
 import { LayoutContainer } from "@pixi/layout/components";
 import { BitmapText, type TextStyleOptions } from "pixi.js";
 import { provide } from "@/Context";
@@ -21,7 +21,7 @@ export default class Debug {
 
 	constructor() {
 		const style: TextStyleOptions = {
-			fontFamily: "Rubik",
+			fontFamily: "TorusPro",
 			fontWeight: "400",
 			fill: 0xffffff,
 			fontSize: 12,

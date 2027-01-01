@@ -1,4 +1,4 @@
-import type { LayoutOptions } from "@pixi/layout";
+﻿import type { LayoutOptions } from "@pixi/layout";
 import { LayoutContainer } from "@pixi/layout/components";
 import { Tween } from "@tweenjs/tween.js";
 import { Vector2 } from "osu-classes";
@@ -22,7 +22,7 @@ import Easings from "@/UI/Easings";
 import Spinner from "@/UI/main/viewer/Gameplays/Spinner";
 
 const defaultStyle: TextStyleOptions = {
-	fontFamily: "Rubik",
+	fontFamily: "TorusPro",
 	fill: 0xbac2de,
 	align: "left",
 	fontSize: 14,

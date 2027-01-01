@@ -1,4 +1,4 @@
-import { LayoutContainer } from "@pixi/layout/components";
+﻿import { LayoutContainer } from "@pixi/layout/components";
 import { Assets, Sprite, Text } from "pixi.js";
 import type ColorConfig from "@/Config/ColorConfig";
 import { inject, provide } from "@/Context";
@@ -83,7 +83,7 @@ export default class SidePanel {
 			const text = new Text({
 				text: title,
 				style: {
-					fontFamily: "Rubik",
+					fontFamily: "TorusPro",
 					fontSize: 14,
 					fill: inject<ColorConfig>("config/color")?.color.text,
 					fontWeight: "400",

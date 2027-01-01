@@ -1,4 +1,4 @@
-import { LayoutContainer } from "@pixi/layout/components";
+﻿import { LayoutContainer } from "@pixi/layout/components";
 import { BitmapText, Color } from "pixi.js";
 import type ColorConfig from "@/Config/ColorConfig";
 import { inject } from "@/Context";
@@ -39,7 +39,7 @@ export default class Timestamp {
 	bpm = new BitmapText({
 		text: "0BPM",
 		style: {
-			fontFamily: "Rubik",
+			fontFamily: "TorusPro",
 			fontSize: 12,
 			fontWeight: "500",
 			fill: inject<ColorConfig>("config/color")?.color.text,
@@ -53,7 +53,7 @@ export default class Timestamp {
 	sliderVelocity = new BitmapText({
 		text: "x0.00",
 		style: {
-			fontFamily: "Rubik",
+			fontFamily: "TorusPro",
 			fontSize: 10,
 			fontWeight: "400",
 			fill: inject<ColorConfig>("config/color")?.color.text,
@@ -145,7 +145,7 @@ export default class Timestamp {
 		return new BitmapText({
 			text: text,
 			style: {
-				fontFamily: "Rubik",
+				fontFamily: "TorusPro",
 				fontSize: 15,
 				fontWeight: "400",
 				fill: inject<ColorConfig>("config/color")?.color.text,

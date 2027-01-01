@@ -1,4 +1,4 @@
-import type { TimingPoint } from "osu-classes";
+﻿import type { TimingPoint } from "osu-classes";
 import { Container, Graphics, Text } from "pixi.js";
 import type TimelineConfig from "@/Config/TimelineConfig";
 import { inject } from "@/Context";
@@ -13,7 +13,7 @@ export default class TimelineTimingPoint {
 		const text = new Text({
 			text: `${data.bpm.toFixed(0)}BPM`,
 			style: {
-				fontFamily: "Rubik",
+				fontFamily: "TorusPro",
 				align: "center",
 				fill: 0xffffff,
 				fontSize: 10,

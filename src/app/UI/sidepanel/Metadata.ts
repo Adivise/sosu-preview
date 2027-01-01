@@ -1,4 +1,4 @@
-import type { LayoutOptions } from "@pixi/layout";
+﻿import type { LayoutOptions } from "@pixi/layout";
 import { LayoutContainer } from "@pixi/layout/components";
 import type { BeatmapMetadataSection } from "osu-classes";
 import { Text, type TextStyle, type TextStyleOptions } from "pixi.js";
@@ -7,7 +7,7 @@ import { inject } from "@/Context";
 import type ResponsiveHandler from "@/ResponsiveHandler";
 
 export const defaultStyle: TextStyle | TextStyleOptions | undefined = {
-	fontFamily: "Rubik",
+	fontFamily: "TorusPro",
 	fill: 0xbac2de,
 	wordWrap: true,
 	align: "left",
@@ -206,7 +206,7 @@ export default class Metadata {
 
 	updateMetadata(metadata: BeatmapMetadataSection) {
 		this.artist.text = metadata.artist;
-		this.artistUnicode.text = metadata.artistUnicode.replaceAll("、", ", ");
+		this.artistUnicode.text = metadata.artistUnicode.replaceAll("ã€", ", ");
 		this.title.text = metadata.title;
 		this.titleUnicode.text = metadata.titleUnicode;
 		this.version.text = metadata.version;

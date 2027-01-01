@@ -1,4 +1,4 @@
-import { DifficultyPoint, type SamplePoint, TimingPoint } from "osu-classes";
+﻿import { DifficultyPoint, type SamplePoint, TimingPoint } from "osu-classes";
 import { type ColorSource, Container, Graphics, Text } from "pixi.js";
 import type ColorConfig from "@/Config/ColorConfig";
 import { inject } from "@/Context";
@@ -51,7 +51,7 @@ export default class Point {
 			text: millisecondsToMinutesString(data.startTime),
 			style: {
 				fontSize: 14,
-				fontFamily: "Rubik",
+				fontFamily: "TorusPro",
 				fill: this.accent,
 				align: "left",
 			},
@@ -67,7 +67,7 @@ export default class Point {
 						: `${data.sampleSet} : ${data.customIndex === 0 ? "Default" : `Custom ${data.customIndex}`}`,
 			style: {
 				fontSize: 14,
-				fontFamily: "Rubik",
+				fontFamily: "TorusPro",
 				fill: this.accent,
 				align: "left",
 				fontWeight: "500",
@@ -85,7 +85,7 @@ export default class Point {
 						: `Volume ${data.volume}%`,
 			style: {
 				fontSize: 14,
-				fontFamily: "Rubik",
+				fontFamily: "TorusPro",
 				fill: this.accent,
 				align: "left",
 			},

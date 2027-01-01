@@ -1,7 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
 @import "tailwindcss";
 
+@font-face {
+	font-family: "TorusPro";
+	src: url("./TorusPro-Regular.woff") format("woff");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 @theme {
+	--font-sans: "TorusPro", system-ui, Avenir, Helvetica, Arial, sans-serif;
+
 	--color-base: #1e1e2e;
 	--color-mantle: #181825;
 	--color-crust: #11111b;
@@ -28,7 +37,7 @@
 }
 
 :root {
-	font-family: Rubik, system-ui, Avenir, Helvetica, Arial, sans-serif;
+	font-family: "TorusPro", system-ui, Avenir, Helvetica, Arial, sans-serif;
 	line-height: 1.5;
 	font-weight: 400;
 
@@ -36,7 +45,6 @@
 	color: rgba(255, 255, 255, 0.87);
 	background-color: #242424;
 
-	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
