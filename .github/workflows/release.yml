@@ -35,13 +35,17 @@ jobs:
           (cd dist && zip -r ../release/sosu-preview.zip .)
           SHA256=$(sha256sum release/sosu-preview.zip | awk '{print $1}')
           SIZE=$(stat -c%s release/sosu-preview.zip)
-          cat > release/manifest.json <<EOF
-          {
-            "version": "${VERSION}",
-            "sha256": "${SHA256}",
-            "size": ${SIZE}
-          }
-          EOF
+          node -e '
+            const fs = require("fs");
+            const meta = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            const manifest = {
+              ...meta,
+              version: process.env.VERSION,
+              sha256: process.env.SHA256,
+              size: Number(process.env.SIZE),
+            };
+            fs.writeFileSync("release/manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+          ' VERSION="${VERSION}" SHA256="${SHA256}" SIZE="${SIZE}"
           cat release/manifest.json
 
       - name: Publish GitHub Release

@@ -1,0 +1,28 @@
+{
+  "id": "sosu-preview",
+  "name": "sosu! Preview",
+  "description": "Interactive PixiJS beatmap previewer window with hitsounds, skin, and timeline support.",
+  "apiVersion": 1,
+  "kind": "window",
+  "entry": "index.html",
+  "supportedOs": ["windows", "macos", "linux"],
+  "apis": ["context-menu", "beatmap-files", "window"],
+  "window": {
+    "title": "sosu! Preview",
+    "width": 1280,
+    "height": 800,
+    "minWidth": 1024,
+    "minHeight": 700
+  },
+  "actions": [
+    {
+      "id": "open-beatmap-preview",
+      "surface": "beatmap-context-menu",
+      "label": "sosu! Preview",
+      "icon": "play-circle",
+      "command": "open-window",
+      "url": "/",
+      "requiresFolder": true
+    }
+  ]
+}
