@@ -156,7 +156,14 @@ export default class DrawableSlider
 
 	public _baseGeometry: Geometry = new Geometry({
 		attributes: {
-			aPosition: new Float32Array([]),
+			aPosition: {
+				buffer: new Buffer({
+					data: new Float32Array([]),
+					usage: BufferUsage.VERTEX | BufferUsage.COPY_DST,
+				}),
+				format: "float32x3",
+				stride: 3 * 4,
+			},
 		},
 		indexBuffer: [],
 	});
@@ -240,7 +247,9 @@ export default class DrawableSlider
 		);
 
 		this.body.state.depthTest = true;
+		this.body.state.depthMask = true;
 		this.selectBody.state.depthTest = true;
+		this.selectBody.state.depthMask = true;
 
 		this.context.provide("slider", this);
 
