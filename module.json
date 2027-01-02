@@ -4,7 +4,7 @@
   "description": "Interactive PixiJS beatmap previewer window with hitsounds, skin, and timeline support.",
   "apiVersion": 1,
   "kind": "window",
-  "intents": ["beatmap.read", "window.control"],
+  "intents": ["beatmap.read", "window.control", "storage.read", "storage.write"],
   "window": {
     "title": "sosu!(preview)",
     "width": 1280,

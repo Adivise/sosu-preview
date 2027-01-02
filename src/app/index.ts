@@ -3,6 +3,7 @@ import "@pixi/layout";
 import { Assets } from "pixi.js";
 import type Audio from "./Audio";
 import type BeatmapSet from "./BeatmapSet";
+import Config from "./Config";
 import { inject, provide } from "./Context";
 import { Game } from "./Game";
 
@@ -133,6 +134,7 @@ document.body.addEventListener("click", (e) => {
 	}
 
 	await Promise.all([
+		Config.preloadSettings(),
 		document.fonts?.load('400 16px "TorusPro"').catch(() => {}),
 		Assets.load({ src: "./assets/metadata.png", parser: "texture" }),
 		Assets.load({ src: "./assets/back.png", parser: "texture" }),

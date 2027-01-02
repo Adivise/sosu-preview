@@ -23,7 +23,29 @@ type Configs = {
 	gameplay: GameplayProps;
 };
 
+const MODULE_ID = "sosu-preview";
+const STORAGE_ENDPOINT = "./api/storage/settings.json";
+
 export default class Config {
+	static preloadedSettings: Configs | null = null;
+	private saveTimer: number | null = null;
+
+	static async preloadSettings(): Promise<void> {
+		try {
+			const res = await fetch(STORAGE_ENDPOINT, {
+				cache: "no-store",
+				headers: { "X-Sosu-Module": MODULE_ID },
+			});
+			if (!res.ok) return;
+			const parsed = (await res.json()) as Configs | null;
+			if (parsed && typeof parsed === "object") {
+				Config.preloadedSettings = parsed;
+				try {
+					localStorage.setItem("josuSettings", JSON.stringify(parsed));
+				} catch {}
+			}
+		} catch {}
+	}
 	renderer: RendererConfig;
 	mirror: MirrorConfig;
 	timeline: TimelineConfig;
@@ -148,22 +170,48 @@ export default class Config {
 	}
 
 	loadSettings(): Configs | null {
-		return JSON.parse(localStorage.getItem("josuSettings") ?? "null");
+		if (Config.preloadedSettings) return Config.preloadedSettings;
+		try {
+			return JSON.parse(localStorage.getItem("josuSettings") ?? "null");
+		} catch {
+			return null;
+		}
+	}
+
+	private buildSettingsPayload(): string {
+		return JSON.stringify({
+			audio: this.audio.jsonify(),
+			background: this.background.jsonify(),
+			mirror: this.mirror.jsonify(),
+			renderer: this.renderer.jsonify(),
+			skinning: this.skinning.jsonify(),
+			timeline: this.timeline.jsonify(),
+			experimental: this.experimental.jsonify(),
+			gameplay: this.gameplay.jsonify(),
+		});
+	}
+
+	private persistRemote(payload: string, keepalive = false) {
+		fetch(STORAGE_ENDPOINT, {
+			method: "PUT",
+			headers: {
+				"Content-Type": "application/json",
+				"X-Sosu-Module": MODULE_ID,
+			},
+			body: payload,
+			keepalive,
+		}).catch(() => {});
 	}
 
 	saveSettings() {
-		localStorage.setItem(
-			"josuSettings",
-			JSON.stringify({
-				audio: this.audio.jsonify(),
-				background: this.background.jsonify(),
-				mirror: this.mirror.jsonify(),
-				renderer: this.renderer.jsonify(),
-				skinning: this.skinning.jsonify(),
-				timeline: this.timeline.jsonify(),
-				experimental: this.experimental.jsonify(),
-				gameplay: this.gameplay.jsonify(),
-			}),
-		);
+		const payload = this.buildSettingsPayload();
+		try {
+			localStorage.setItem("josuSettings", payload);
+		} catch {}
+		if (this.saveTimer !== null) window.clearTimeout(this.saveTimer);
+		this.saveTimer = window.setTimeout(() => {
+			this.saveTimer = null;
+			this.persistRemote(payload);
+		}, 150);
 	}
 }
